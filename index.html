@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub - עולם הקולנוע שלך</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        .movie-card:hover .movie-overlay {
+            opacity: 1;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e50914;
+            border-radius: 10px;
+        }
+        .hero-gradient {
+            background: linear-gradient(to top, #0a0a0a 10%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent px-6 py-4 flex items-center justify-between" id="navbar">
+        <div class="flex items-center gap-8">
+            <h1 class="text-3xl font-bold text-red-600 tracking-tighter">MOVIE<span class="text-white">HUB</span></h1>
+            <nav class="hidden md:flex gap-6 text-sm font-medium">
+                <a href="#" class="hover:text-red-500 transition">ראשי</a>
+                <a href="#" class="hover:text-red-500 transition">סרטים</a>
+                <a href="#" class="hover:text-red-500 transition">סדרות</a>
+                <a href="#" class="hover:text-red-500 transition">חדש ופופולרי</a>
+                <a href="#" class="hover:text-red-500 transition">הרשימה שלי</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="relative group">
+                <input type="text" id="searchInput" placeholder="חיפוש..." class="bg-zinc-800/50 border border-zinc-700 rounded-full px-4 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 w-48 md:w-64 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 absolute left-3 top-2.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <button class="bg-red-600 hover:bg-red-700 px-4 py-1.5 rounded text-sm font-bold transition">התחברות</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-[85vh] w-full flex items-center px-6 md:px-16 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop" alt="Hero Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+
+        <div class="relative z-10 max-w-2xl">
+            <span class="bg-red-600 px-2 py-1 rounded text-xs font-bold mb-4 inline-block tracking-widest uppercase">מומלץ השבוע</span>
+            <h2 class="text-5xl md:text-7xl font-bold mb-4">חולית: חלק שני</h2>
+            <p class="text-lg text-zinc-300 mb-8 line-clamp-3">
+                פול אטריידס מאחד כוחות עם צ'אני ועם הדרורמנים בעודו יוצא למסע נקמה נגד הקושרים שהרסו את משפחתו. הוא ניצב בפני בחירה בין אהבת חייו לבין גורלו של היקום הידוע.
+            </p>
+            <div class="flex gap-4">
+                <button class="bg-white text-black px-8 py-3 rounded-md font-bold flex items-center gap-2 hover:bg-zinc-200 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    צפייה עכשיו
+                </button>
+                <button class="bg-zinc-600/50 text-white px-8 py-3 rounded-md font-bold flex items-center gap-2 hover:bg-zinc-700/50 backdrop-blur-md transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    מידע נוסף
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <main class="px-6 md:px-16 -mt-20 relative z-20 pb-20">
+        
+        <!-- Trending Section -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-1 h-6 bg-red-600 rounded"></span>
+                טרנדי עכשיו
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" id="trending-grid">
+                <!-- Cards injected here -->
+            </div>
+        </section>
+
+        <!-- Hebrew Movies Section -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-1 h-6 bg-red-600 rounded"></span>
+                קולנוע ישראלי
+            </h3>
+            <div class="flex overflow-x-auto gap-4 custom-scrollbar pb-6" id="israeli-slider">
+                <!-- Cards injected here -->
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-1 h-6 bg-red-600 rounded"></span>
+                ז'אנרים פופולריים
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
+                <div class="h-32 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-900 flex items-center justify-center cursor-pointer hover:scale-105 transition duration-300">
+                    <span class="text-2xl font-bold">פעולה</span>
+                </div>
+                <div class="h-32 rounded-xl bg-gradient-to-br from-red-600 to-pink-900 flex items-center justify-center cursor-pointer hover:scale-105 transition duration-300">
+                    <span class="text-2xl font-bold">דרמה</span>
+                </div>
+                <div class="h-32 rounded-xl bg-gradient-to-br from-green-600 to-emerald-900 flex items-center justify-center cursor-pointer hover:scale-105 transition duration-300">
+                    <span class="text-2xl font-bold">קומדיה</span>
+                </div>
+                <div class="h-32 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-900 flex items-center justify-center cursor-pointer hover:scale-105 transition duration-300">
+                    <span class="text-2xl font-bold">אימה</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-12 px-6 md:px-16">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h4 class="text-red-600 font-bold text-2xl mb-4">MOVIEHUB</h4>
+                <p class="text-zinc-500 text-sm leading-relaxed">היעד המוביל לצפייה בסרטים וסדרות באיכות הגבוהה ביותר. כל מה שחדש בקולנוע, אצלך בסלון.</p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4">ניווט</h5>
+                <ul class="text-zinc-500 text-sm space-y-2">
+                    <li><a href="#" class="hover:text-white transition">דף הבית</a></li>
+                    <li><a href="#" class="hover:text-white transition">סרטים</a></li>
+                    <li><a href="#" class="hover:text-white transition">סדרות</a></li>
+                    <li><a href="#" class="hover:text-white transition">רשימת השמעה</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4">שירות לקוחות</h5>
+                <ul class="text-zinc-500 text-sm space-y-2">
+                    <li><a href="#" class="hover:text-white transition">מרכז עזרה</a></li>
+                    <li><a href="#" class="hover:text-white transition">תנאי שימוש</a></li>
+                    <li><a href="#" class="hover:text-white transition">פרטיות</a></li>
+                    <li><a href="#" class="hover:text-white transition">צור קשר</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4">הירשמו לעדכונים</h5>
+                <div class="flex">
+                    <input type="email" placeholder="האימייל שלך" class="bg-zinc-900 border border-zinc-800 px-4 py-2 rounded-r focus:outline-none w-full">
+                    <button class="bg-red-600 px-4 py-2 rounded-l font-bold">שלח</button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-zinc-900 text-center text-zinc-600 text-sm">
+            &copy; 2024 MovieHub - כל הזכויות שמורות
+        </div>
+    </footer>
+
+    <!-- Movie Modal -->
+    <div id="movieModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm bg-black/80">
+        <div class="bg-zinc-900 w-full max-w-4xl rounded-2xl overflow-hidden relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 left-4 z-10 bg-black/50 p-2 rounded-full hover:bg-black/80 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-2/5">
+                    <img id="modalImg" src="" alt="Movie" class="w-full h-full object-cover">
+                </div>
+                <div class="md:w-3/5 p-8 flex flex-col justify-center">
+                    <h2 id="modalTitle" class="text-4xl font-bold mb-2"></h2>
+                    <div class="flex gap-4 items-center mb-6">
+                        <span id="modalYear" class="text-zinc-400"></span>
+                        <span id="modalRating" class="bg-green-600/20 text-green-500 px-2 py-0.5 rounded text-xs font-bold border border-green-500/30">98% התאמה</span>
+                        <span class="border border-zinc-700 px-2 py-0.5 rounded text-xs">16+</span>
+                    </div>
+                    <p id="modalDesc" class="text-zinc-300 mb-8 leading-relaxed"></p>
+                    <div class="flex gap-4">
+                        <button class="bg-red-600 hover:bg-red-700 px-8 py-3 rounded-lg font-bold transition flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            נגן עכשיו
+                        </button>
+                        <button class="bg-zinc-800 hover:bg-zinc-700 px-6 py-3 rounded-lg font-bold transition">הוסף לרשימה</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const movies = [
+            { id: 1, title: "אופנהיימר", year: "2023", img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=2070&auto=format&fit=crop", desc: "סיפורו של הפיזיקאי ג'יי רוברט אופנהיימר ותפקידו בפיתוח פצצת האטום.", trending: true },
+            { id: 2, title: "המתחזים", year: "2024", img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1925&auto=format&fit=crop", desc: "מותחן פסיכולוגי עוצר נשימה על זהות גנובה וסודות משפחתיים.", trending: true },
+            { id: 3, title: "ברבי", year: "2023", img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=2059&auto=format&fit=crop", desc: "ברבי חווה משבר קיומי שמוביל אותה למסע בעולם האמיתי.", trending: true },
+            { id: 4, title: "ג'ון וויק 4", year: "2023", img: "https://images.unsplash.com/photo-1616530940355-351fabd9524b?q=80&w=1935&auto=format&fit=crop", desc: "ג'ון וויק מוצא דרך להביס את 'השולחן הגבוה' אך נתקל באויב חדש.", trending: true },
+            { id: 5, title: "רוצחי פרח הירח", year: "2023", img: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=2070&auto=format&fit=crop", desc: "חקירה של סדרת רציחות באומה של האינדיאנים באוקלהומה בשנות ה-20.", trending: true },
+            { id: 6, title: "ספיידרמן", year: "2024", img: "https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=1974&auto=format&fit=crop", desc: "מיילס מוראלס חוזר להרפתקה חדשה ברחבי המולטיוורס.", trending: true },
+            { id: 7, title: "בופור", year: "2007", img: "https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=1935&auto=format&fit=crop", desc: "סיפורם של חיילי צה\"ל במוצב הבופור בימיו האחרונים לפני הנסיגה.", isreali: true },
+            { id: 8, title: "אפס ביחסי אנוש", year: "2014", img: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?q=80&w=2056&auto=format&fit=crop", desc: "קומדיה שחורה על חיי שלוש חיילות שלישות בבסיס צבאי מרוחק.", isreali: true },
+            { id: 9, title: "מי מפחד מהזאב הרע", year: "2013", img: "https://images.unsplash.com/photo-1533928298208-27ff66555d8d?q=80&w=2070&auto=format&fit=crop", desc: "סדרת רציחות ברוטאליות מפגישה שלושה גברים: אבי הקורבן, שוטר וחשוד.", isreali: true },
+            { id: 10, title: "גט", year: "2014", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=2070&auto=format&fit=crop", desc: "אישה נאבקת במשך שנים לקבל גט מבעלה המסרב לשחרר אותה בבית הדין הרבני.", isreali: true }
+        ];
+
+        function createMovieCard(movie, isLarge = false) {
+            return `
+                <div class="movie-card relative group cursor-pointer transition-transform duration-300 hover:scale-105 rounded-lg overflow-hidden ${isLarge ? 'min-w-[200px] flex-shrink-0' : ''}" onclick="openModal(${movie.id})">
+                    <img src="${movie.img}" alt="${movie.title}" class="w-full h-[300px] object-cover">
+                    <div class="movie-overlay absolute inset-0 bg-black/80 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <h4 class="font-bold text-lg">${movie.title}</h4>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-xs text-zinc-400">${movie.year}</span>
+                            <span class="text-xs bg-red-600 px-1 rounded">HD</span>
+                        </div>
+                        <p class="text-[10px] text-zinc-300 mt-2 line-clamp-2">${movie.desc}</p>
+                        <button class="mt-4 w-full bg-white text-black text-xs font-bold py-2 rounded hover:bg-zinc-200 transition">פרטים נוספים</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMovies() {
+            const trendingGrid = document.getElementById('trending-grid');
+            const israeliSlider = document.getElementById('israeli-slider');
+
+            trendingGrid.innerHTML = movies
+                .filter(m => m.trending)
+                .map(m => createMovieCard(m))
+                .join('');
+
+            israeliSlider.innerHTML = movies
+                .filter(m => m.isreali)
+                .map(m => createMovieCard(m, true))
+                .join('');
+        }
+
+        function openModal(id) {
+            const movie = movies.find(m => m.id === id);
+            document.getElementById('modalTitle').textContent = movie.title;
+            document.getElementById('modalYear').textContent = movie.year;
+            document.getElementById('modalDesc').textContent = movie.desc;
+            document.getElementById('modalImg').src = movie.img;
+            
+            const modal = document.getElementById('movieModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('movieModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Header transparency scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-zinc-950/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-zinc-950/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // Simple search filter
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const trendingGrid = document.getElementById('trending-grid');
+            
+            if (term === '') {
+                renderMovies();
+                return;
+            }
+
+            const filtered = movies.filter(m => 
+                m.title.toLowerCase().includes(term) || 
+                m.desc.toLowerCase().includes(term)
+            );
+
+            trendingGrid.innerHTML = filtered.length > 0 
+                ? filtered.map(m => createMovieCard(m)).join('') 
+                : '<div class="col-span-full text-center py-10 text-zinc-500">לא נמצאו תוצאות לחיפוש שלך</div>';
+        });
+
+        // Initialize
+        renderMovies();
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('movieModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
+</html>
